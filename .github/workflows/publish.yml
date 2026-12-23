@@ -98,6 +98,15 @@ jobs:
             sleep "$wait_seconds"
           fi
 
+      - name: Keep the schedule enabled
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --request PUT \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/publish.yml/enable"
+
       - name: Dispatch the next run
         env:
           GH_TOKEN: ${{ github.token }}
